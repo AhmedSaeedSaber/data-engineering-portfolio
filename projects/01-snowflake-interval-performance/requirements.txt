@@ -1,0 +1,2 @@
+dbt-duckdb==1.11.1
+duckdb==1.5.6

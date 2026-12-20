@@ -1,4 +1,8 @@
-{{ config(materialized = 'table', cluster_by = ['local_date']) }}
+{{ config(materialized = 'table') }}
+
+{% if target.type == 'snowflake' %}
+{{ config(cluster_by = ['local_date']) }}
+{% endif %}
 
 with facts as (
 
@@ -19,7 +23,7 @@ rollup as (
         sum(login_seconds)                                as login_seconds,
         sum(talk_seconds + hold_seconds + acw_seconds)    as handled_seconds,
         sum(calls_handled)                                as calls_handled,
-        round(sum(talk_seconds) / nullif(sum(login_seconds), 0) * 100, 2) as occupancy_pct
+        round(sum(talk_seconds + hold_seconds + acw_seconds) / nullif(sum(login_seconds), 0) * 100, 2) as occupancy_pct
     from facts
     group by 1, 2, 3, 4
 

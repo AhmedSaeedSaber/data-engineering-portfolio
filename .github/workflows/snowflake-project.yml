@@ -1,4 +1,4 @@
-name: Snowflake project checks
+name: Interval performance
 
 on:
   push:
@@ -10,7 +10,7 @@ on:
       - 'projects/01-snowflake-interval-performance/**'
 
 jobs:
-  checks:
+  build:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -21,8 +21,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: projects/01-snowflake-interval-performance/requirements.txt
 
-      - name: Generate the synthetic extract twice and prove it is identical
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate the extract twice and compare
         run: |
           python data/generate.py --out-dir data/raw
           sha256sum data/raw/*.csv.gz > /tmp/first.txt
@@ -33,14 +38,14 @@ jobs:
       - name: Check the extract against its manifest
         run: python tools/check_extract.py
 
-      - name: Install dbt with the Snowflake adapter
-        run: pip install "dbt-snowflake==1.9.*"
+      - name: Load DuckDB
+        run: python warehouse/load_duckdb.py
 
-      - name: Parse the dbt project
-        env:
-          SNOWFLAKE_ACCOUNT: dummy
-          SNOWFLAKE_USER: dummy
-          SNOWFLAKE_PASSWORD: dummy
+      - name: Build the models and run the tests
         run: |
-          cp transform/profiles.yml.example transform/profiles.yml
-          cd transform && dbt parse --profiles-dir . --no-partial-parse
+          cd transform
+          cp profiles.yml.example profiles.yml
+          dbt build --profiles-dir .
+
+      - name: Write the headline numbers
+        run: python tools/mart_numbers.py

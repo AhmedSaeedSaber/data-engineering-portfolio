@@ -74,11 +74,17 @@ def build_intervals(roster: list[dict], rng: random.Random) -> list[dict]:
                 login = max(0, min(scheduled, int(round(scheduled + drift))))
                 available = max(0, login - rng.choice([0, 0, 0, 0, 15]))
                 occupancy = min(0.99, max(0.35, rng.gauss(0.82, 0.07)))
-                talking = int(round(available * occupancy * rng.uniform(0.72, 0.86)))
-                hold = int(round(available * occupancy * rng.uniform(0.08, 0.14)))
-                acw = max(0, int(round(available * occupancy)) - talking - hold)
-                idle = max(0, available - talking - hold - acw)
+                # available, login and the rest are minutes here; the columns are seconds
+                working = available * occupancy
+                talking_min = working * rng.uniform(0.72, 0.86)
+                hold_min = working * rng.uniform(0.08, 0.14)
+                acw_min = max(0.0, working - talking_min - hold_min)
+                idle_min = max(0.0, available - working)
                 aux = max(0, login - available)
+                talking = int(round(talking_min * 60))
+                hold = int(round(hold_min * 60))
+                acw = int(round(acw_min * 60))
+                idle = int(round(idle_min * 60))
                 rows.append(
                     {
                         "interval_start_utc": interval_start.strftime("%Y-%m-%d %H:%M:%S"),

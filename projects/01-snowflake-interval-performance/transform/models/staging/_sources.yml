@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: raw
-    database: CONTACT_CENTRE
+    database: "{{ target.database }}"
     schema: raw
     description: "Loaded from the synthetic extract by sql/00_setup.sql. Nothing here is employer data."
     tables:

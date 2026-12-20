@@ -1,12 +1,17 @@
-# Copy to profiles.yml, or export these five values, then run dbt from transform/.
+# Copy to transform/profiles.yml. The default target runs locally on DuckDB with no account.
+# The snowflake target is there for anyone who has an account; it has not been run.
 contact_centre:
   target: dev
   outputs:
     dev:
+      type: duckdb
+      path: ../data/warehouse/contact_centre.duckdb
+      threads: 4
+    snowflake:
       type: snowflake
-      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
-      user: "{{ env_var('SNOWFLAKE_USER') }}"
-      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'dummy') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'dummy') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', 'dummy') }}"
       role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
       database: CONTACT_CENTRE
       warehouse: TRANSFORM_WH

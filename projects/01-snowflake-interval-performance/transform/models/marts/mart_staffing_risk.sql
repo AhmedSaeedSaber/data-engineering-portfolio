@@ -6,6 +6,7 @@ select
     local_date,
     queue,
     interval_start_utc,
+    local_hour,
     agents_staffed,
     required_agents,
     staffing_gap,

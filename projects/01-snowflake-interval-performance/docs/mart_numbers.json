@@ -1,0 +1,113 @@
+{
+  "source": "dbt build on DuckDB, local run",
+  "facts": {
+    "intervals": 246528,
+    "local_days": 90,
+    "agents": 120,
+    "queues": 3,
+    "avg_occupancy_pct": 65.65,
+    "avg_adherence_pct": 95.81,
+    "calls_handled": 394957
+  },
+  "queue_intervals": {
+    "intervals": 13320,
+    "understaffed_intervals": 7372,
+    "understaffed_pct": 55.35,
+    "agent_interval_shortfall": 71589,
+    "agent_hours_short": 17897.3,
+    "avg_occupancy_pct": 65.63
+  },
+  "by_queue": [
+    {
+      "queue": "service",
+      "intervals": 4440,
+      "understaffed_intervals": 2463,
+      "agent_interval_shortfall": 23982,
+      "avg_occupancy_pct": 65.68
+    },
+    {
+      "queue": "retention",
+      "intervals": 4440,
+      "understaffed_intervals": 2458,
+      "agent_interval_shortfall": 23860,
+      "avg_occupancy_pct": 65.64
+    },
+    {
+      "queue": "sales",
+      "intervals": 4440,
+      "understaffed_intervals": 2451,
+      "agent_interval_shortfall": 23747,
+      "avg_occupancy_pct": 65.56
+    }
+  ],
+  "worst_intervals": [
+    {
+      "local_date": "2026-11-04",
+      "queue": "sales",
+      "local_hour": 10,
+      "agents_staffed": 6,
+      "required_agents": 28,
+      "staffing_gap": -22,
+      "occupancy_pct": 84.03
+    },
+    {
+      "local_date": "2026-12-17",
+      "queue": "retention",
+      "local_hour": 10,
+      "agents_staffed": 6,
+      "required_agents": 28,
+      "staffing_gap": -22,
+      "occupancy_pct": 83.84
+    },
+    {
+      "local_date": "2026-12-03",
+      "queue": "service",
+      "local_hour": 10,
+      "agents_staffed": 6,
+      "required_agents": 28,
+      "staffing_gap": -22,
+      "occupancy_pct": 82.91
+    },
+    {
+      "local_date": "2026-10-01",
+      "queue": "sales",
+      "local_hour": 11,
+      "agents_staffed": 6,
+      "required_agents": 28,
+      "staffing_gap": -22,
+      "occupancy_pct": 82.75
+    },
+    {
+      "local_date": "2026-11-20",
+      "queue": "sales",
+      "local_hour": 10,
+      "agents_staffed": 6,
+      "required_agents": 28,
+      "staffing_gap": -22,
+      "occupancy_pct": 82.39
+    }
+  ],
+  "busiest_hours": [
+    {
+      "local_hour": 13,
+      "avg_occupancy_pct": 66.2,
+      "understaffed_intervals": 678
+    },
+    {
+      "local_hour": 19,
+      "avg_occupancy_pct": 66.16,
+      "understaffed_intervals": 667
+    },
+    {
+      "local_hour": 21,
+      "avg_occupancy_pct": 65.95,
+      "understaffed_intervals": 780
+    }
+  ],
+  "agent_days": {
+    "rows": 7704,
+    "avg_adherence_pct": 95.81,
+    "avg_occupancy_pct": 65.65,
+    "calls_handled": 394957
+  }
+}

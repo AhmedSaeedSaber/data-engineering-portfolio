@@ -1,10 +1,15 @@
+{% set strategy = 'merge' if target.type == 'snowflake' else 'delete+insert' %}
+
 {{ config(
     materialized = 'incremental',
     unique_key = ['interval_start_utc', 'agent_id'],
-    incremental_strategy = 'merge',
-    cluster_by = ['local_date'],
+    incremental_strategy = strategy,
     on_schema_change = 'append_new_columns'
 ) }}
+
+{% if target.type == 'snowflake' %}
+{{ config(cluster_by = ['local_date']) }}
+{% endif %}
 
 with intervals as (
 
@@ -13,7 +18,7 @@ with intervals as (
     {% if is_incremental() %}
     -- rebuild the last three days so a late extract corrects itself
     where interval_start_utc >= (
-        select dateadd('day', -3, max(interval_start_utc)) from {{ this }}
+        select {{ days_before('max(interval_start_utc)', 3) }} from {{ this }}
     )
     {% endif %}
 

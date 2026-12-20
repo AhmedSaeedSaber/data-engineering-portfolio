@@ -1,4 +1,8 @@
-{{ config(materialized = 'table', cluster_by = ['local_date']) }}
+{{ config(materialized = 'table') }}
+
+{% if target.type == 'snowflake' %}
+{{ config(cluster_by = ['local_date']) }}
+{% endif %}
 
 select
     local_date,
