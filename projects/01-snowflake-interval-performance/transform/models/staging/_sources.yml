@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    database: CONTACT_CENTRE
+    schema: raw
+    description: "Loaded from the synthetic extract by sql/00_setup.sql. Nothing here is employer data."
+    tables:
+      - name: agent_interval
+      - name: staffing_plan
+      - name: agent_roster

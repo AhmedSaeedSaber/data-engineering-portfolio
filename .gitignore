@@ -1,0 +1,4 @@
+data/raw/*.csv.gz
+data/raw/manifest.json
+.venv/
+__pycache__/

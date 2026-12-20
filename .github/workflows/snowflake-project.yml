@@ -1,0 +1,46 @@
+name: Snowflake project checks
+
+on:
+  push:
+    paths:
+      - 'projects/01-snowflake-interval-performance/**'
+      - '.github/workflows/snowflake-project.yml'
+  pull_request:
+    paths:
+      - 'projects/01-snowflake-interval-performance/**'
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/01-snowflake-interval-performance
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate the synthetic extract twice and prove it is identical
+        run: |
+          python data/generate.py --out-dir data/raw
+          sha256sum data/raw/*.csv.gz > /tmp/first.txt
+          python data/generate.py --out-dir data/raw
+          sha256sum data/raw/*.csv.gz > /tmp/second.txt
+          diff /tmp/first.txt /tmp/second.txt
+
+      - name: Check the extract against its manifest
+        run: python tools/check_extract.py
+
+      - name: Install dbt with the Snowflake adapter
+        run: pip install "dbt-snowflake==1.9.*"
+
+      - name: Parse the dbt project
+        env:
+          SNOWFLAKE_ACCOUNT: dummy
+          SNOWFLAKE_USER: dummy
+          SNOWFLAKE_PASSWORD: dummy
+        run: |
+          cp transform/profiles.yml.example transform/profiles.yml
+          cd transform && dbt parse --profiles-dir . --no-partial-parse

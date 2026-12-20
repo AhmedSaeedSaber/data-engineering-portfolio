@@ -1,0 +1,14 @@
+# Copy to profiles.yml, or export these five values, then run dbt from transform/.
+contact_centre:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
+      database: CONTACT_CENTRE
+      warehouse: TRANSFORM_WH
+      schema: STAGING
+      threads: 4

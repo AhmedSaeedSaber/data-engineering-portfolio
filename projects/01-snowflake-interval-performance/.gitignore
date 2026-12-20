@@ -1,0 +1,7 @@
+data/raw/*.csv.gz
+data/raw/manifest.json
+transform/target/
+transform/logs/
+transform/dbt_packages/
+transform/profiles.yml
+.venv/

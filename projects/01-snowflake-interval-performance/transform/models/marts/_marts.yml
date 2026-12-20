@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: fct_interval_performance
+    description: "One row per agent per 15-minute interval, with the plan row for that queue interval."
+    columns:
+      - name: interval_start_utc
+        tests: [not_null]
+      - name: agent_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_agent_interval')
+              field: agent_id
+      - name: queue
+        tests:
+          - accepted_values:
+              values: ['sales', 'service', 'retention']
+      - name: local_date
+        tests: [not_null]
+      - name: occupancy_pct
+        tests: [not_null]
+
+  - name: mart_queue_interval
+    description: "Staffed agents against required agents for every queue interval."
+    columns:
+      - name: interval_start_utc
+        tests: [not_null]
+      - name: queue
+        tests:
+          - accepted_values:
+              values: ['sales', 'service', 'retention']
+      - name: agents_staffed
+        tests: [not_null]
+
+  - name: mart_agent_daily
+    description: "Daily totals per agent: scheduled, login, talk, aux and adherence."
+    columns:
+      - name: agent_id
+        tests: [not_null]
+
+  - name: mart_staffing_risk
+    description: "The three worst understaffed intervals per queue per day."
+    columns:
+      - name: staffing_gap
+        tests: [not_null]

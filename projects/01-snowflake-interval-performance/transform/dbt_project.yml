@@ -1,0 +1,23 @@
+name: contact_centre
+version: "1.0.0"
+config-version: 2
+
+profile: contact_centre
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+target-path: target
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  window_start: "2026-09-21"
+  window_end: "2026-12-19"
+
+models:
+  contact_centre:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
