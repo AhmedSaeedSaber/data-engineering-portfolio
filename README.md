@@ -7,6 +7,10 @@ payroll, rebuilds it on a platform I want to be judged on, and shows the evidenc
 All the data is synthetic. No employer data, no customer records, no real payroll. The generators are in each
 project so anyone can rebuild the inputs from scratch.
 
+Where each project stands: the payroll project has run locally and in CI, and its numbers come from that run.
+The Snowflake project is written, parsed and checked but has not been run against a warehouse, because I do
+not have an account yet. Nothing here claims a production run.
+
 | Project | Question | Platform | Runs from a clone |
 |---|---|---|---|
 | [Interval performance](projects/01-snowflake-interval-performance/README.md) | Where does staffing miss the plan, and what does the miss cost per interval? | Snowflake, dbt | Needs a Snowflake trial |
