@@ -58,3 +58,4 @@ from. A real roster would not be shaped that way.
 The first CI check ran the generator twice and compared checksums. It failed, because Python's gzip writes
 the current time into the file header, so two runs of the same seed gave different bytes. The generators now
 write with `mtime=0` and the check proves the files are reproducible. The failed run is still in the history.
+
