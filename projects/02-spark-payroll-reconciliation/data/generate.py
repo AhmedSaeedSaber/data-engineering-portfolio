@@ -11,6 +11,7 @@ import argparse
 import csv
 import gzip
 import hashlib
+import io
 import json
 import random
 from datetime import date
@@ -115,11 +116,16 @@ def inject(error: str, register: dict, staff: dict, rng: random.Random) -> None:
 
 
 def write_csv(path: Path, rows: list[dict]) -> dict:
-    with gzip.open(path, "wt", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
-        writer.writeheader()
-        writer.writerows(rows)
-    payload = path.read_bytes()
+    # mtime=0 keeps the gzip header fixed, so two runs produce byte-identical files
+    # and the manifest checksum means something.
+    buffer = io.BytesIO()
+    with gzip.GzipFile(fileobj=buffer, mode="wb", compresslevel=9, mtime=0) as compressed:
+        with io.TextIOWrapper(compressed, encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
+            writer.writeheader()
+            writer.writerows(rows)
+    payload = buffer.getvalue()
+    path.write_bytes(payload)
     return {"file": path.name, "rows": len(rows), "sha256": hashlib.sha256(payload).hexdigest()}
 
 
