@@ -6,15 +6,15 @@ attached. Console work only: no service account, no `bq` CLI, no key file.
 ## Order
 
 1. `aq_raw.raw_hourly_air_quality` created by uploading
-   `data/raw/air_quality_hourly.csv` through the console, schema auto detected.
-   8,784 rows landed, 8,760 of them inside the local window.
+ `data/raw/air_quality_hourly.csv` through the console, schema auto detected.
+ 8,784 rows landed, 8,760 of them inside the local window.
 2. `sql/01_dimensions.sql`: `dim_date` 396 rows, `dim_station` 2 rows,
-   `dim_aqi_band` 6 rows.
+ `dim_aqi_band` 6 rows.
 3. `sql/02_fact.sql`: `fact_hourly_air_quality`, 8,760 rows, 365 local days,
-   clustered on `local_date, station_sk`.
+ clustered on `local_date, station_sk`.
 4. `sql/03_incremental.sql` after uploading
-   `data/raw/air_quality_hourly_inc.csv` (744 rows) as
-   `aq_raw.raw_hourly_air_quality_inc`.
+ `data/raw/air_quality_hourly_inc.csv` (744 rows) as
+ `aq_raw.raw_hourly_air_quality_inc`.
 5. `sql/04_analysis.sql`.
 
 ## Numbers after step 3
@@ -79,8 +79,9 @@ replace, which is why `03_incremental.sql` spells it out twice.
 ## Not run
 
 - No scheduled query, no Cloud Scheduler, no orchestration. The incremental load
-  was executed by hand from the console.
+ was executed by hand from the console.
 - No `MERGE` anywhere, because the sandbox refuses DML.
 - No partitioning on the fact table, for the reason above.
 - The Looker Studio report was built against this project, but its refresh is
-  manual and its mean PM2.5 does not yet agree with the warehouse.
+ manual and its mean PM2.5 does not yet agree with the warehouse.
+
