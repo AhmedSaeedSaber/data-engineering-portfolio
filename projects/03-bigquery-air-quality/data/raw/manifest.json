@@ -1,0 +1,67 @@
+{
+  "extracts": [
+    {
+      "dataset": "air_quality",
+      "file": "air_quality_2025-11-30_2026-11-30.json.gz",
+      "request_url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=31.2001&longitude=29.9187&start_date=2025-11-30&end_date=2026-11-30&hourly=pm2_5,pm10,nitrogen_dioxide,ozone,sulphur_dioxide,carbon_monoxide,european_aqi,us_aqi,dust&timezone=UTC",
+      "fetched_at_utc": "2026-12-19T19:22:32+00:00",
+      "http_status": 200,
+      "rows": 8784,
+      "first_observation_utc": "2025-11-30T00:00",
+      "last_observation_utc": "2026-11-30T23:00",
+      "sha256": "fbdd9ef40300290cc848aaf0235f88ce6ef7555315187fda3063da7a4caa017b",
+      "response_latitude": 31.2,
+      "response_longitude": 29.900002,
+      "response_elevation_m": 12.0,
+      "attribution": "Air-quality data by Open-Meteo.com (CAMS European and global, Copernicus), CC BY 4.0"
+    },
+    {
+      "dataset": "weather",
+      "file": "weather_2025-11-30_2026-11-30.json.gz",
+      "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.2001&longitude=29.9187&start_date=2025-11-30&end_date=2026-11-30&hourly=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m&timezone=UTC",
+      "fetched_at_utc": "2026-12-19T19:22:34+00:00",
+      "http_status": 200,
+      "rows": 8784,
+      "first_observation_utc": "2025-11-30T00:00",
+      "last_observation_utc": "2026-11-30T23:00",
+      "sha256": "82b71aa87bd98e3445833f5aa6460371099ffb6f2156c9f59140f38ecbbd8d32",
+      "response_latitude": 31.177504,
+      "response_longitude": 29.964329,
+      "response_elevation_m": 12.0,
+      "attribution": "Weather data by Open-Meteo.com (ERA5 reanalysis, Copernicus C3S/ECMWF), CC BY 4.0"
+    },
+    {
+      "dataset": "air_quality",
+      "file": "air_quality_2026-11-20_2026-12-20.json.gz",
+      "request_url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=31.2001&longitude=29.9187&start_date=2026-11-20&end_date=2026-12-20&hourly=pm2_5,pm10,nitrogen_dioxide,ozone,sulphur_dioxide,carbon_monoxide,european_aqi,us_aqi,dust&timezone=UTC",
+      "fetched_at_utc": "2026-12-20T05:51:55+00:00",
+      "http_status": 200,
+      "rows": 744,
+      "first_observation_utc": "2026-11-20T00:00",
+      "last_observation_utc": "2026-12-20T23:00",
+      "sha256": "8bed5be7923ddf6ef483675abf56eee2234915809adb32c5c795f54f7d0fa90c",
+      "response_latitude": 31.2,
+      "response_longitude": 29.900002,
+      "response_elevation_m": 12.0,
+      "attribution": "Air-quality data by Open-Meteo.com (CAMS European and global, Copernicus), CC BY 4.0"
+    },
+    {
+      "dataset": "weather",
+      "file": "weather_2026-11-20_2026-12-20.json.gz",
+      "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.2001&longitude=29.9187&start_date=2026-11-20&end_date=2026-12-20&hourly=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m&timezone=UTC",
+      "fetched_at_utc": "2026-12-20T05:51:56+00:00",
+      "http_status": 200,
+      "rows": 744,
+      "first_observation_utc": "2026-11-20T00:00",
+      "last_observation_utc": "2026-12-20T23:00",
+      "sha256": "c6e5d42baf402e972811c947aee739f8c93e75ddd13fb0fe98b4a92e313ba7d9",
+      "response_latitude": 31.177504,
+      "response_longitude": 29.964329,
+      "response_elevation_m": 12.0,
+      "attribution": "Weather data by Open-Meteo.com (ERA5 reanalysis, Copernicus C3S/ECMWF), CC BY 4.0"
+    }
+  ],
+  "latitude": 31.2001,
+  "longitude": 29.9187,
+  "timezone": "UTC"
+}

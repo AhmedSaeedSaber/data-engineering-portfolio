@@ -1,0 +1,114 @@
+{
+  "engine": "Python standard library (csv, gzip, zoneinfo) against the DuckDB marts",
+  "window": [
+    "2025-12-01",
+    "2026-11-30"
+  ],
+  "tables": {
+    "air_quality_hourly": 8760,
+    "local_days": 365
+  },
+  "extracts": {
+    "checks": [
+      {
+        "file": "air_quality_2025-11-30_2026-11-30.json.gz",
+        "rows_in_file": 8784,
+        "rows_in_manifest": 8784,
+        "sha256_matches": true,
+        "rows_match": true
+      },
+      {
+        "file": "weather_2025-11-30_2026-11-30.json.gz",
+        "rows_in_file": 8784,
+        "rows_in_manifest": 8784,
+        "sha256_matches": true,
+        "rows_match": true
+      }
+    ],
+    "passed": true
+  },
+  "structural_checks": {
+    "duplicate_timestamps": 0,
+    "missing_weather": 0,
+    "negative_values": 0,
+    "days_off_24": [
+      "2026-04-24",
+      "2026-10-29"
+    ]
+  },
+  "comparisons": [
+    {
+      "metric": "hours",
+      "recomputed_from_csv": 8760,
+      "dbt_mart": 8760,
+      "match": true
+    },
+    {
+      "metric": "local_days",
+      "recomputed_from_csv": 365,
+      "dbt_mart": 365,
+      "match": true
+    },
+    {
+      "metric": "hours_over_pm25_guideline",
+      "recomputed_from_csv": 2836,
+      "dbt_mart": 2836,
+      "match": true
+    },
+    {
+      "metric": "days_over_pm25_guideline",
+      "recomputed_from_csv": 120,
+      "dbt_mart": 120,
+      "match": true
+    },
+    {
+      "metric": "days_over_pm10_guideline",
+      "recomputed_from_csv": 50,
+      "dbt_mart": 50,
+      "match": true
+    },
+    {
+      "metric": "dust_hours",
+      "recomputed_from_csv": 561,
+      "dbt_mart": 561,
+      "match": true
+    },
+    {
+      "metric": "dust_days",
+      "recomputed_from_csv": 45,
+      "dbt_mart": 45,
+      "match": true
+    },
+    {
+      "metric": "dust_episodes",
+      "recomputed_from_csv": 41,
+      "dbt_mart": 41,
+      "match": true
+    },
+    {
+      "metric": "dust_episode_hours",
+      "recomputed_from_csv": 561,
+      "dbt_mart": 561,
+      "match": true
+    },
+    {
+      "metric": "worst_day",
+      "recomputed_from_csv": "2026-01-07",
+      "dbt_mart": "2026-01-07",
+      "match": true
+    },
+    {
+      "metric": "pm25_mean",
+      "recomputed_from_csv": 15.653196,
+      "dbt_mart": 15.653196,
+      "match": true
+    },
+    {
+      "metric": "pm10_mean",
+      "recomputed_from_csv": 33.551107,
+      "dbt_mart": 33.551107,
+      "match": true
+    }
+  ],
+  "status": "pass"
+}
