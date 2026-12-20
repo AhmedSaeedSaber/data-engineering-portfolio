@@ -8,6 +8,7 @@ on:
   pull_request:
     paths:
       - 'projects/01-snowflake-interval-performance/**'
+  workflow_dispatch:
 
 jobs:
   build:
