@@ -4,8 +4,9 @@ Projects built on the platforms data teams actually run: Snowflake, Spark, BigQu
 Each one takes a problem I have solved at work in contact-centre operations, workforce management or
 payroll, rebuilds it on a platform I want to be judged on, and shows the evidence rather than the diagram.
 
-All the data is synthetic. No employer data, no customer records, no real payroll. The generators and the
-raw extracts are in each project so anyone can rebuild the inputs from scratch.
+Projects 1 and 2 run on synthetic data: no employer data, no customer records, no real payroll, and the
+generator for each is in its project folder. Project 3 runs on public Open-Meteo reanalysis for Alexandria,
+committed as raw extracts with their request URLs and checksums. Neither kind of data comes from an employer.
 
 Where each project stands: the payroll project has run locally and in CI, and its numbers come from that run.
 The Snowflake project is written, parsed and checked but has not been run against a warehouse, because I do

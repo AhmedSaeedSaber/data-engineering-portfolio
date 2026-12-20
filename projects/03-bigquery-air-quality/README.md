@@ -7,10 +7,14 @@ answers two questions from an hourly station feed: how much of the year sits
 above the WHO 24 hour guideline for PM2.5, and how much of that is dust rather
 than the city.
 
-All the data is synthetic. 8,784 hourly rows for one station, built with a
-seasonal curve, a morning and evening traffic peak, a dust season and noise. No
-real measurements, no employer data. The extract is committed under `data/raw/`
-so every number below can be rebuilt from a clone.
+The data is public. It comes from Open-Meteo's air quality API, which serves CAMS
+model output for the grid cell Alexandria sits in, at 31.2N 29.9E. These are
+model values for that cell, not readings from a physical station, and the station
+name and zone names in the warehouse are labels I chose. Two extracts were
+fetched, on 19 and 20 December 2026, and both are committed under `data/raw/` with
+the request URL, the row count and the SHA-256 of the response in `manifest.json`.
+The licence is CC BY 4.0, with the attribution Open-Meteo asks for recorded in the
+same file. Nothing here is employer data.
 
 ## The shape
 
@@ -22,8 +26,8 @@ guideline, and it joins to the dimensions on surrogate keys.
 
 `aq_dw.dim_date` is the calendar. `aq_dw.dim_aqi_band` turns the AQI index into
 six bands so the report can group by band instead of carrying the number into
-every chart. `aq_dw.dim_station` is the one with history in it: the station was
-re-zoned on 2026-06-01, so `ALX-01` has two rows, `station_sk` 1 and 2, with
+every chart. `aq_dw.dim_station` is the one with history in it: the grid cell was
+re-labelled on 2026-06-01, so `ALX-01` has two rows, `station_sk` 1 and 2, with
 `valid_from` and `valid_to`. The fact table joins on the date range rather than
 on the station id, which means the hours before June point at the old zone and
 the hours after point at the new one. The 8,760 hours split 4,367 and 4,393 across the two
