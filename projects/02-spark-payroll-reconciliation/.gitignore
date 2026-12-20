@@ -1,0 +1,5 @@
+data/raw/*.csv.gz
+data/raw/manifest.json
+data/raw/expected_discrepancies.json
+output/
+__pycache__/
